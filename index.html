@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornal O Prisma Científico - UFMG Montes Claros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f1ea; /* Tom de papel antigo/jornal */
+            font-family: 'Lora', serif;
+            color: #2c2c2c;
+        }
+        h1, h2, h3, h4, .newspaper-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .newspaper-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+        .drop-cap::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            padding-top: 0.2rem;
+            color: #1a1a1a;
+        }
+        .column-text {
+            column-count: 2;
+            column-gap: 2rem;
+            text-align: justify;
+        }
+        @media (max-width: 768px) {
+            .column-text {
+                column-count: 1;
+            }
+        }
+        .border-double-custom {
+            border-top: 4px double #2c2c2c;
+            border-bottom: 4px double #2c2c2c;
+        }
+        .article-divider {
+            border-right: 1px solid #d1cdb7;
+        }
+        @media (max-width: 1024px) {
+            .article-divider {
+                border-right: none;
+                border-bottom: 1px solid #d1cdb7;
+                padding-bottom: 2rem;
+                margin-bottom: 2rem;
+            }
+        }
+        /* Classe para o recuo francês das referências ABNT */
+        .abnt-reference {
+            padding-left: 2rem;
+            text-indent: -2rem;
+        }
+        /* Estilo para fotos do jornal */
+        .newspaper-photo {
+            filter: grayscale(100%) sepia(20%); /* Efeito de foto antiga */
+            border: 4px solid #d1cdb7;
+            padding: 4px;
+            background-color: #fff;
+            object-fit: cover;
+        }
+        .photo-caption {
+            font-size: 0.875rem;
+            color: #555;
+            font-style: italic;
+            text-align: center;
+            margin-top: 0.5rem;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto bg-[#fdfbf7] shadow-2xl p-6 md:p-12 border border-[#e5e0d8]">
+        
+        <!-- HEADER DO JORNAL -->
+        <header class="text-center mb-8">
+            <div class="flex justify-between items-end border-b-2 border-gray-800 pb-2 mb-2 text-sm uppercase tracking-widest font-semibold">
+                <span>Edição Especial: Filosofia & Educação</span>
+                <span>UFMG - Campus Montes Claros</span>
+            </div>
+            <h1 class="newspaper-title font-black text-center my-6">O Prisma do Campo</h1>
+            <div class="flex flex-col md:flex-row justify-between items-center border-double-custom py-2 text-sm uppercase tracking-wider font-bold mb-8">
+                <span>Licenciatura em Ciências da Natureza e Matemática</span>
+                <span>Maio, 2026</span>
+                <span>Preço: O Conhecimento</span>
+            </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+            <!-- ARTIGO PRINCIPAL: ANÍSIO TEIXEIRA (7 colunas) -->
+            <article class="lg:col-span-7 article-divider lg:pr-8">
+                
+                <!-- CABEÇALHO DO ARTIGO COM FOTO (Evita a quebra das colunas) -->
+                <header class="flex flex-col md:flex-row gap-6 mb-6 border-b border-gray-300 pb-6 items-center md:items-start">
+                    <div class="flex-1">
+                        <h2 class="text-4xl md:text-5xl font-bold mb-4 leading-tight">A Raiz da Escola Democrática: O Legado de Anísio Teixeira</h2>
+                        <p class="text-lg italic text-gray-600">
+                            De suas entrevistas históricas à fundação da escola pública moderna, Anísio Teixeira via a educação não como privilégio, mas como a própria máquina da democracia.
+                        </p>
+                    </div>
+                    
+                    <!-- FOTO DE ANÍSIO TEIXEIRA -->
+                    <figure class="w-full sm:w-2/3 md:w-2/5 shrink-0 mx-auto md:mx-0">
+                        <img src="anisio.jpg" 
+                             alt="Foto histórica de Anísio Teixeira" 
+                             class="newspaper-photo w-full h-auto">
+                        <figcaption class="photo-caption">Anísio Teixeira: o arquiteto da educação pública no Brasil.</figcaption>
+                    </figure>
+                </header>
+                
+                <div class="column-text">
+                    <p class="drop-cap mb-4">
+                        Muito antes das lousas digitais e das metodologias ativas, o pensamento de Anísio Teixeira (1900-1971) já projetava uma educação disruptiva para o Brasil. Em suas manifestações, artigos e entrevistas, Teixeira consolidou uma visão profundamente laica, pública, gratuita e universal para o ensino. Ele não apenas teorizava; ele arquitetava o que chamava de "máquina de fazer democracia"(Teixeira, 1997, p.31).
+                    </p>
+                    <p class="mb-4">
+                        A análise de suas ideias revela uma aversão clara à dualidade educacional da época: uma escola acadêmica para a elite e uma escola meramente profissionalizante para as massas. Para Anísio, a educação precisava ser um processo contínuo de reconstrução da experiência. Fortemente influenciado por John Dewey, ele defendia o método científico na sala de aula. Não se tratava de decorar cartilhas, mas de instigar a mente à investigação lógica — um princípio que reverbera diretamente no atual entroncamento das Ciências da Natureza e Matemática.
+                    </p>
+                    <p class="mb-4">
+                        Em suas célebres defesas na década de 1930 e, posteriormente, na fundação da Universidade de Brasília (UnB), Anísio sustentava que o professor deveria ser um facilitador da autonomia. "Só se aprende o que se pratica"(Teixeira, 1978, p. 31), argumentava. Seu conceito de Escola Parque, implementado na Bahia, materializou a educação em tempo integral, integrando artes, ciências, nutrição e socialização.
+                    </p>
+                    <p class="mb-4">
+                        No contexto atual da Educação do Campo, os preceitos anisianos nos ensinam que a escola não deve afastar o sujeito de sua realidade, mas equipá-lo com as lentes do conhecimento científico para transformá-la, garantindo equidade e justiça epistêmica.
+                    </p>
+                </div>
+
+                <!-- PASSATEMPO: LABIRINTO (Novo Conteúdo) -->
+                <div class="mt-10 border-t border-gray-400 pt-6 pb-2">
+                    <h3 class="text-2xl font-bold mb-1 font-serif uppercase text-center tracking-widest">Passatempo do Leitor</h3>
+                    <p class="text-sm text-center mb-4 italic text-gray-600">Ajude o estudante a encontrar o conhecimento. Use as setas do teclado ou deslize o dedo no labirinto.</p>
+                    
+                    <div class="flex justify-center relative">
+                        <canvas id="mazeCanvas" width="300" height="300" class="border-[3px] border-[#2c2c2c] shadow-sm bg-[#e5e0d8]"></canvas>
+                        
+                        <!-- Mensagem de Vitória Oculta -->
+                        <div id="mazeWinMessage" class="hidden absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-[#fdfbf7] border-2 border-[#2c2c2c] p-5 text-center shadow-lg font-serif w-64">
+                            <h4 class="font-bold text-xl uppercase mb-2 text-[#2c2c2c]">Parabéns!</h4>
+                            <p class="text-sm text-gray-700 italic mb-4">Você alcançou a saída e encontrou o conhecimento.</p>
+                            <button onclick="resetMaze()" class="bg-[#2c2c2c] text-[#fdfbf7] px-4 py-2 text-xs uppercase font-bold tracking-wider hover:bg-gray-700 transition-colors">Jogar Novamente</button>
+                        </div>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BARRA LATERAL: CATARINA DE ALMEIDA SANTOS (5 colunas) -->
+            <aside class="lg:col-span-5">
+                <div class="bg-[#f4efe1] p-6 border border-[#d1cdb7] shadow-sm mb-8 overflow-hidden">
+                    <h3 class="text-2xl font-bold mb-4 uppercase border-b-2 border-gray-800 pb-2">Ecos Contemporâneos</h3>
+                    
+                    <!-- FOTO DE CATARINA SANTOS -->
+                    <figure class="float-left w-1/2 mr-5 mb-2 mt-1">
+                        <img src="catarina.jpg" 
+                             alt="Foto de Catarina de Almeida Santos" 
+                             class="newspaper-photo w-full h-auto object-cover">
+                        <figcaption class="photo-caption">Profa. Dra. Catarina de A. Santos.</figcaption>
+                    </figure>
+
+                    <h4 class="text-xl italic mb-3">A Luta Atual por Catarina</h4>
+                    <p class="text-justify mb-4">
+                        Doutora pela USP e professora associada da UnB, <strong>Catarina de Almeida Santos</strong> traz os preceitos históricos para o campo de batalha do século XXI. Em seus artigos sobre a Educação Básica e políticas educacionais, Catarina atua como uma guardiã incansável do direito à educação frente aos processos de privatização e precarização.
+                    </p>
+                    <p class="text-justify mb-0">
+                        Seus trabalhos mais recentes, incluindo denúncias estruturadas sobre o avanço do conservadorismo e a transferência de recursos públicos para o setor privado, demonstram que o alerta de Anísio Teixeira não prescreveu. Catarina analisa criticamente como modismos neoliberais tentam transformar a educação básica em um mercado lucrativo, esvaziando a escola de seu papel emancipador.
+                    </p>
+                </div>
+
+                <!-- EDITORIAL: COMPARATIVO -->
+                <div class="mt-8">
+                    <h3 class="text-3xl font-bold mb-4">Editorial: A Ponte entre Séculos</h3>
+                    <p class="text-justify mb-4">
+                        Analisar Anísio Teixeira e Catarina de Almeida Santos lado a lado é testemunhar uma corrida de revezamento intelectual. Ambos partilham da mesma espinha dorsal: <strong>a educação como bem público inegociável</strong>.
+                    </p>
+                    <p class="text-justify mb-4">
+                        Enquanto Anísio Teixeira, no passado, precisou construir os alicerces teóricos e institucionais para que a escola pública sequer existisse de forma sistêmica no Brasil, Catarina Almeida hoje se posiciona nas trincheiras para evitar que esses alicerces sejam implodidos. Anísio enfrentava o elitismo agroexportador; Catarina, através de seus dados e artigos, disseca o gerencialismo e a plataformização do ensino.
+                    </p>
+                    <p class="text-justify">
+                        Para nós, licenciando das Ciências da Natureza e Matemática em Montes Claros, o encontro destes pensadores exige uma postura dual: usar o método rigoroso (Teixeira, 1978) para diagnosticar e resistir às políticas de sucateamento (Santos, 2018), garantindo que as ferramentas científicas cheguem, com qualidade, aos rincões mais distantes do país.
+                    </p>
+                </div>
+            </aside>
+
+        </main>
+
+        <!-- SEÇÃO DE REFERÊNCIAS -->
+        <section class="mt-12 mb-4 border-t border-gray-400 pt-8">
+            <h3 class="text-2xl font-bold mb-6 uppercase tracking-wider border-b border-gray-300 pb-2">Referências e Fontes Consultadas</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm text-gray-800">
+                
+                <!-- Coluna 1 das referências -->
+                <ul class="space-y-4">
+                    <li class="abnt-reference">
+                        <strong>TEIXEIRA, Anísio.</strong> <em>Educação não é privilégio</em>. 5. ed. Rio de Janeiro: Editora UFRJ, 1997. (Referência à pág. 31 sobre a máquina de fazer democracia).
+                    </li>
+                    <li class="abnt-reference">
+                        <strong>TEIXEIRA, Anísio.</strong> <em>Educação no Brasil</em>. São Paulo: Companhia Editora Nacional, 1978. (Base dos fundamentos e métodos práticos da educação).
+                    </li>
+                    <li class="abnt-reference">
+                        <strong>DEWEY, John.</strong> <em>Democracia e Educação: introdução à filosofia da educação</em>. Tradução de Godofredo Rangel e Anísio Teixeira. São Paulo: Companhia Editora Nacional, 1959. (Aporte teórico referenciado na influência metodológica de Teixeira).
+                    </li>
+                </ul>
+
+                <!-- Coluna 2 das referências -->
+                <ul class="space-y-4">
+                    <li class="abnt-reference">
+                        <strong>SANTOS, Catarina de Almeida.</strong> A privatização da educação básica no Brasil: dinâmicas, sujeitos e consequências. <em>Revista Brasileira de Política e Administração da Educação - RBPAE</em>, v. 34, n. 2, p. 433-453, 2018.
+                    </li>
+                    <li class="abnt-reference">
+                        <strong>SANTOS, Catarina de Almeida.</strong> Políticas educacionais em tempos de retrocessos: o desmonte do direito à educação. <em>Revista Retratos da Escola</em>, Brasília, v. 13, n. 27, p. 583-601, 2019.
+                    </li>
+                    <li class="abnt-reference">
+                        <strong>UNIVERSIDADE DE BRASÍLIA (UnB).</strong> <em>Repositório Institucional</em>. Artigos e produções acadêmicas sobre educação pública e gerencialismo. Disponível em: &lt;https://repositorio.unb.br&gt;. Acesso em: maio de 2026.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- RODAPÉ DO JORNAL -->
+        <footer class="mt-8 border-t border-gray-400 pt-4 text-center text-sm text-gray-600 font-serif italic">
+            <p>Trabalho Acadêmico - Licenciatura em Ciências da Natureza e Matemática | UFMG - Universidade Federal de Minas Gerais - Montes Claros.</p>
+            <p>Disciplina/Eixo: Fundamentos socio-filosoficos da Educação</p>
+            <p>Universitários: Nikolas de Souza, Thalita Lorrany, Brenda Lavínia, Lucas lopes santos, Emilly de Jesus Santos, Lara Bianca, Iany Victoria, Guilherme Carvalho, Valesca Lorena, Isaque Fernandes Pereira.</p>
+            <p>Professor Tutor: Luiz Marinho.</p>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT DO JOGO LABIRINTO -->
+    <script>
+        const canvas = document.getElementById('mazeCanvas');
+        const ctx = canvas.getContext('2d');
+        const winMessage = document.getElementById('mazeWinMessage');
+
+        const tileSize = 30; // 300px width / 10 tiles
+        const rows = 10;
+        const cols = 10;
+
+        // 0: Caminho livre, 1: Parede, 2: Chegada
+        const maze = [
+            [0, 1, 0, 0, 0, 0, 1, 0, 0, 0],
+            [0, 1, 0, 1, 1, 0, 1, 0, 1, 0],
+            [0, 0, 0, 1, 0, 0, 0, 0, 1, 0],
+            [1, 1, 0, 1, 0, 1, 1, 1, 1, 0],
+            [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+            [0, 1, 1, 1, 0, 1, 0, 1, 1, 1],
+            [0, 0, 0, 1, 0, 0, 0, 1, 2, 0],
+            [1, 1, 0, 1, 1, 1, 1, 1, 1, 0],
+            [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            [0, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        ];
+
+        let player = { x: 0, y: 0 };
+        let gameWon = false;
+
+        function drawMaze() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (maze[r][c] === 1) {
+                        ctx.fillStyle = '#2c2c2c'; // Cor das paredes do labirinto
+                        ctx.fillRect(c * tileSize, r * tileSize, tileSize, tileSize);
+                    } else if (maze[r][c] === 2) {
+                        // Desenhando o objetivo (um livro/porta estilizado verde vintage)
+                        ctx.fillStyle = '#4a7c59'; 
+                        ctx.fillRect(c * tileSize + 2, r * tileSize + 2, tileSize - 4, tileSize - 4);
+                    }
+                }
+            }
+            
+            // Desenhar jogador (Bolinha Vermelha Escura)
+            ctx.fillStyle = '#8b2626';
+            ctx.beginPath();
+            ctx.arc(player.x * tileSize + tileSize/2, player.y * tileSize + tileSize/2, tileSize/3, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function movePlayer(dx, dy) {
+            if (gameWon) return;
+            
+            const newX = player.x + dx;
+            const newY = player.y + dy;
+
+            // Checa limites do mapa e se não é parede
+            if (newX >= 0 && newX < cols && newY >= 0 && newY < rows) {
+                if (maze[newY][newX] !== 1) {
+                    player.x = newX;
+                    player.y = newY;
+                    drawMaze();
+                    checkWin();
+                }
+            }
+        }
+
+        function checkWin() {
+            if (maze[player.y][player.x] === 2) {
+                gameWon = true;
+                winMessage.classList.remove('hidden');
+            }
+        }
+
+        function resetMaze() {
+            player = { x: 0, y: 0 };
+            gameWon = false;
+            winMessage.classList.add('hidden');
+            drawMaze();
+        }
+
+        // Controles pelo Teclado
+        window.addEventListener('keydown', (e) => {
+            // Evita a rolagem da página quando usar as setas (se o foco estiver ou o mouse perto)
+            if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.code) > -1) {
+                e.preventDefault(); 
+            }
+            if(e.code === 'ArrowUp' || e.code === 'KeyW') movePlayer(0, -1);
+            if(e.code === 'ArrowDown' || e.code === 'KeyS') movePlayer(0, 1);
+            if(e.code === 'ArrowLeft' || e.code === 'KeyA') movePlayer(-1, 0);
+            if(e.code === 'ArrowRight' || e.code === 'KeyD') movePlayer(1, 0);
+        });
+
+        // Controles de Toque (Mobile Swipe)
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        canvas.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+            e.preventDefault(); // Previne o scroll ao tocar no canvas
+        }, {passive: false});
+
+        canvas.addEventListener('touchend', function(e) {
+            let touchEndX = e.changedTouches[0].screenX;
+            let touchEndY = e.changedTouches[0].screenY;
+            handleSwipe(touchStartX, touchStartY, touchEndX, touchEndY);
+            e.preventDefault();
+        }, {passive: false});
+
+        function handleSwipe(startX, startY, endX, endY) {
+            let dx = endX - startX;
+            let dy = endY - startY;
+            
+            // Requer um movimento mínimo de 25 pixels para registrar o swipe
+            if (Math.abs(dx) > Math.abs(dy)) {
+                if (Math.abs(dx) > 25) {
+                    if (dx > 0) movePlayer(1, 0);
+                    else movePlayer(-1, 0);
+                }
+            } else {
+                if (Math.abs(dy) > 25) {
+                    if (dy > 0) movePlayer(0, 1);
+                    else movePlayer(0, -1);
+                }
+            }
+        }
+
+        // Inicia o desenho inicial do labirinto
+        window.onload = function() {
+            drawMaze();
+        };
+    </script>
+</body>
+</html>
